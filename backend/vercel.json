@@ -1,0 +1,18 @@
+{
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ],
+  "env": {
+    "DATABASE_URL": "sqlite:////tmp/shopdesk.db",
+    "CORS_ORIGINS": "https://inventory-frontend-red-six.vercel.app,http://localhost:5173"
+  }
+}
